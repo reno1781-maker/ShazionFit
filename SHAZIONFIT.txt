@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShazionFit - Individuelles 1:1 Coaching</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+```
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+line-height: 1.6;
+color: #1a1a1a;
+background: #ffffff;
+overflow-x: hidden;
+}
+
+.container {
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 24px;
+}
+
+/* Navigation */
+nav {
+padding: 24px 0;
+position: fixed;
+top: 0;
+left: 0;
+right: 0;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(10px);
+z-index: 1000;
+border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+transition: all 0.3s ease;
+}
+
+nav.scrolled {
+padding: 16px 0;
+box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+}
+
+.nav-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+font-size: 1.5rem;
+font-weight: 700;
+letter-spacing: -0.5px;
+color: #1a1a1a;
+animation: fadeIn 0.8s ease-out;
+}
+
+.nav-cta {
+background: #1a1a1a;
+color: white;
+padding: 12px 28px;
+border-radius: 8px;
+text-decoration: none;
+font-weight: 600;
+font-size: 0.95rem;
+transition: all 0.3s ease;
+animation: fadeIn 0.8s ease-out 0.2s backwards;
+}
+
+.nav-cta:hover {
+transform: translateY(-2px);
+box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+/* Hero Section */
+.hero {
+min-height: 100vh;
+display: flex;
+align-items: center;
+padding: 120px 0 80px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.hero::before {
+content: '';
+position: absolute;
+top: -50%;
+right: -20%;
+width: 80%;
+height: 80%;
+background: radial-gradient(circle, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+animation: float 20s ease-in-out infinite;
+}
+
+.hero::after {
+content: '';
+position: absolute;
+bottom: -50%;
+left: -20%;
+width: 80%;
+height: 80%;
+background: radial-gradient(circle, rgba(118, 75, 162, 0.05) 0%, transparent 70%);
+animation: float 25s ease-in-out infinite reverse;
+}
+
+.hero-content {
+max-width: 900px;
+margin: 0 auto;
+position: relative;
+z-index: 1;
+}
+
+.hero-badge {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+background: rgba(26, 26, 26, 0.05);
+padding: 8px 20px;
+border-radius: 50px;
+font-size: 0.9rem;
+font-weight: 500;
+margin-bottom: 32px;
+animation: fadeInUp 0.8s ease-out 0.3s backwards;
+}
+
+.hero-badge .star {
+color: #FFD700;
+}
+
+h1 {
+font-size: clamp(2.5rem, 6vw, 4.5rem);
+font-weight: 700;
+line-height: 1.1;
+margin-bottom: 28px;
+letter-spacing: -2px;
+color: #1a1a1a;
+animation: fadeInUp 0.8s ease-out 0.4s backwards;
+}
+
+.subheadline {
+font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+color: #666;
+margin-bottom: 48px;
+font-weight: 400;
+line-height: 1.6;
+max-width: 700px;
+margin-left: auto;
+margin-right: auto;
+animation: fadeInUp 0.8s ease-out 0.5s backwards;
+}
+
+.cta-button {
+display: inline-block;
+background: #1a1a1a;
+color: white;
+padding: 20px 52px;
+text-decoration: none;
+border-radius: 12px;
+font-weight: 600;
+font-size: 1.15rem;
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+border: 2px solid #1a1a1a;
+position: relative;
+overflow: hidden;
+animation: fadeInUp 0.8s ease-out 0.6s backwards;
+}
+
+.cta-button::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.1);
+transform: translate(-50%, -50%);
+transition: width 0.6s, height 0.6s;
+}
+
+.cta-button:hover::before {
+width: 300px;
+height: 300px;
+}
+
+.cta-button:hover {
+transform: translateY(-3px);
+box-shadow: 0 16px 32px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button span {
+position: relative;
+z-index: 1;
+}
+
+.hero-trust {
+margin-top: 48px;
+display: flex;
+justify-content: center;
+gap: 48px;
+flex-wrap: wrap;
+animation: fadeInUp 0.8s ease-out 0.7s backwards;
+}
+
+.trust-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 8px;
+}
+
+.trust-number {
+font-size: 2rem;
+font-weight: 700;
+color: #1a1a1a;
+}
+
+.trust-label {
+font-size: 0.9rem;
+color: #666;
+}
+
+/* Trust Section */
+.trust-section {
+padding: 80px 0;
+background: #fafafa;
+text-align: center;
+}
+
+.trust-stats {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 48px;
+max-width: 900px;
+margin: 0 auto;
+}
+
+.stat-card {
+background: white;
+padding: 40px 24px;
+border-radius: 16px;
+border: 1px solid rgba(0, 0, 0, 0.06);
+transition: all 0.4s ease;
+}
+
+.stat-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+}
+
+.stat-number {
+font-size: 3rem;
+font-weight: 700;
+color: #1a1a1a;
+margin-bottom: 8px;
+display: block;
+}
+
+.stat-label {
+color: #666;
+font-size: 1rem;
+}
+
+.stars {
+color: #FFD700;
+font-size: 1.5rem;
+margin-bottom: 8px;
+}
+
+/* How It Works Section */
+.how-it-works {
+padding: 120px 0;
+position: relative;
+}
+
+.section-title {
+text-align: center;
+font-size: clamp(2rem, 4vw, 3rem);
+font-weight: 700;
+margin-bottom: 80px;
+letter-spacing: -1.5px;
+}
+
+.steps {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+gap: 48px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.step-card {
+background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(250, 250, 250, 0.9) 100%);
+backdrop-filter: blur(10px);
+padding: 48px 36px;
+border-radius: 24px;
+border: 1px solid rgba(0, 0, 0, 0.06);
+transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+overflow: hidden;
+}
+
+.step-card::before {
+content: '';
+position: absolute;
+top: 0;
+left: 0;
+right: 0;
+height: 4px;
+background: linear-gradient(90deg, #1a1a1a, #666);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.step-card:hover {
+transform: translateY(-12px) scale(1.02);
+box-shadow: 0 24px 48px rgba(0, 0, 0, 0.12);
+border-color: rgba(0, 0, 0, 0.12);
+}
+
+.step-card:hover::before {
+transform: scaleX(1);
+}
+
+.step-icon {
+width: 72px;
+height: 72px;
+margin: 0 auto 28px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #1a1a1a;
+border-radius: 18px;
+transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+position: relative;
+}
+
+.step-card:hover .step-icon {
+transform: scale(1.15) rotate(5deg);
+box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+}
+
+.step-icon svg {
+width: 36px;
+height: 36px;
+stroke: white;
+stroke-width: 2;
+fill: none;
+stroke-linecap: round;
+stroke-linejoin: round;
+}
+
+.step-number {
+position: absolute;
+top: 24px;
+right: 24px;
+font-size: 3.5rem;
+font-weight: 700;
+color: rgba(0, 0, 0, 0.02);
+line-height: 1;
+transition: all 0.3s ease;
+}
+
+.step-card:hover .step-number {
+color: rgba(0, 0, 0, 0.04);
+transform: scale(1.1);
+}
+
+.step-title {
+font-size: 1.6rem;
+font-weight: 700;
+margin-bottom: 16px;
+text-align: center;
+}
+
+.step-description {
+color: #666;
+text-align: center;
+line-height: 1.7;
+font-size: 1.05rem;
+}
+
+/* Benefits Section */
+.benefits {
+padding: 120px 0;
+background: #fafafa;
+}
+
+.benefits-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 40px;
+max-width: 1100px;
+margin: 0 auto;
+}
+
+.benefit-card {
+text-align: center;
+padding: 40px 28px;
+background: white;
+border-radius: 20px;
+border: 1px solid rgba(0, 0, 0, 0.06);
+transition: all 0.4s ease;
+}
+
+.benefit-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08);
+}
+
+.benefit-icon {
+font-size: 3rem;
+margin-bottom: 20px;
+display: block;
+animation: bounce 2s ease-in-out infinite;
+}
+
+.benefit-card:nth-child(1) .benefit-icon { animation-delay: 0s; }
+.benefit-card:nth-child(2) .benefit-icon { animation-delay: 0.2s; }
+.benefit-card:nth-child(3) .benefit-icon { animation-delay: 0.4s; }
+.benefit-card:nth-child(4) .benefit-icon { animation-delay: 0.6s; }
+
+.benefit-title {
+font-size: 1.3rem;
+font-weight: 600;
+margin-bottom: 12px;
+}
+
+.benefit-text {
+color: #666;
+font-size: 1rem;
+line-height: 1.6;
+}
+
+/* CTA Section */
+.cta-section {
+padding: 120px 0;
+background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+color: white;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+
+.cta-section::before {
+content: '';
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+background-size: 50px 50px;
+animation: moveBackground 20s linear infinite;
+}
+
+.cta-content {
+position: relative;
+z-index: 1;
+}
+
+.cta-section h2 {
+font-size: clamp(2rem, 4vw, 3.5rem);
+margin-bottom: 20px;
+letter-spacing: -1.5px;
+}
+
+.cta-subtitle {
+font-size: 1.2rem;
+opacity: 0.8;
+margin-bottom: 48px;
+}
+
+.cta-button-white {
+display: inline-block;
+background: white;
+color: #1a1a1a;
+padding: 22px 60px;
+text-decoration: none;
+border-radius: 12px;
+font-weight: 700;
+font-size: 1.2rem;
+transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+margin-bottom: 40px;
+position: relative;
+overflow: hidden;
+}
+
+.cta-button-white::before {
+content: '';
+position: absolute;
+top: 50%;
+left: 50%;
+width: 0;
+height: 0;
+border-radius: 50%;
+background: rgba(0, 0, 0, 0.05);
+transform: translate(-50%, -50%);
+transition: width 0.6s, height 0.6s;
+}
+
+.cta-button-white:hover::before {
+width: 400px;
+height: 400px;
+}
+
+.cta-button-white:hover {
+transform: translateY(-4px);
+box-shadow: 0 20px 40px rgba(255, 255, 255, 0.2);
+}
+
+.cta-button-white span {
+position: relative;
+z-index: 1;
+}
+
+.trust-notes {
+display: flex;
+gap: 56px;
+justify-content: center;
+flex-wrap: wrap;
+margin-top: 40px;
+opacity: 0.85;
+}
+
+.trust-note {
+display: flex;
+align-items: center;
+gap: 12px;
+font-size: 1rem;
+}
+
+.trust-note svg {
+width: 22px;
+height: 22px;
+stroke: white;
+fill: none;
+stroke-width: 2;
+flex-shrink: 0;
+}
+
+/* Footer */
+footer {
+padding: 48px 0;
+text-align: center;
+background: #fafafa;
+border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+footer a {
+color: #666;
+text-decoration: none;
+font-size: 0.95rem;
+transition: color 0.3s;
+font-weight: 500;
+}
+
+footer a:hover {
+color: #1a1a1a;
+}
+
+/* Animations */
+@keyframes fadeIn {
+from {
+opacity: 0;
+}
+to {
+opacity: 1;
+}
+}
+
+@keyframes fadeInUp {
+from {
+opacity: 0;
+transform: translateY(30px);
+}
+to {
+opacity: 1;
+transform: translateY(0);
+}
+}
+
+@keyframes float {
+0%, 100% {
+transform: translate(0, 0) rotate(0deg);
+}
+33% {
+transform: translate(30px, -30px) rotate(5deg);
+}
+66% {
+transform: translate(-20px, 20px) rotate(-5deg);
+}
+}
+
+@keyframes bounce {
+0%, 100% {
+transform: translateY(0);
+}
+50% {
+transform: translateY(-10px);
+}
+}
+
+@keyframes moveBackground {
+0% {
+transform: translate(0, 0);
+}
+100% {
+transform: translate(50px, 50px);
+}
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.hero {
+min-height: 85vh;
+padding: 100px 0 60px;
+}
+
+.how-it-works, .benefits, .cta-section {
+padding: 80px 0;
+}
+
+.steps, .benefits-grid {
+gap: 32px;
+}
+
+.hero-trust, .trust-notes {
+flex-direction: column;
+gap: 24px;
+align-items: center;
+}
+
+.trust-stats {
+grid-template-columns: 1fr;
+gap: 24px;
+}
+
+.nav-cta {
+padding: 10px 20px;
+font-size: 0.9rem;
+}
+}
+</style>
+```
+
+</head>
+<body>
+<!-- Navigation -->
+<nav id="nav">
+<div class="container">
+<div class="nav-content">
+<div class="logo">ShazionFit</div>
+<a href="https://forms.gle/1iD7jm55HPuY94cdA" class="nav-cta">Analyse starten</a>
+</div>
+</div>
+</nav>
+
+```
+<!-- Hero Section -->
+<section class="hero">
+<div class="container">
+<div class="hero-content">
+<div class="hero-badge">
+<span class="star">★★★★★</span>
+<span>4,7/5 bei über 3.000 Kunden</span>
+</div>
+<h1>Kein Standardplan. Sondern ein Coaching, das zu deinem Leben passt.</h1>
+<p class="subheadline">Individuelles 1:1 Coaching & Ernährungspläne. Abgestimmt auf deinen Alltag – keine Standardprogramme.</p>
+<a href="https://forms.gle/1iD7jm55HPuY94cdA" class="cta-button">
+<span>Jetzt kostenlose Analyse starten</span>
+</a>
+<div class="hero-trust">
+<div class="trust-item">
+<span class="trust-number">3.000+</span>
+<span class="trust-label">Zufriedene Kunden</span>
+</div>
+<div class="trust-item">
+<span class="trust-number">4,7/5</span>
+<span class="trust-label">Kundenbewertung</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Trust Section -->
+<section class="trust-section">
+<div class="container">
+<div class="trust-stats">
+<div class="stat-card">
+<div class="stars">★★★★★</div>
+<span class="stat-number">4,7/5</span>
+<span class="stat-label">Durchschnittsbewertung<br>aus 3.087 Bewertungen</span>
+</div>
+<div class="stat-card">
+<span class="stat-number">3.000+</span>
+<span class="stat-label">Zufriedene Kunden<br>haben ihre Ziele erreicht</span>
+</div>
+<div class="stat-card">
+<span class="stat-number">100%</span>
+<span class="stat-label">Individuell angepasst<br>auf deinen Alltag</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- How It Works Section -->
+<section class="how-it-works">
+<div class="container">
+<h2 class="section-title">So funktioniert's</h2>
+<div class="steps">
+<div class="step-card">
+<span class="step-number">01</span>
+<div class="step-icon">
+<svg viewBox="0 0 24 24">
+<path d="M9 11l3 3L22 4"></path>
+<path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"></path>
+</svg>
+</div>
+<h3 class="step-title">Analyse ausfüllen</h3>
+<p class="step-description">Kurzes Formular zu deinem aktuellen Stand, Zielen und Alltag.</p>
+</div>
+
+<div class="step-card">
+<span class="step-number">02</span>
+<div class="step-icon">
+<svg viewBox="0 0 24 24">
+<line x1="4" y1="21" x2="4" y2="14"></line>
+<line x1="4" y1="10" x2="4" y2="3"></line>
+<line x1="12" y1="21" x2="12" y2="12"></line>
+<line x1="12" y1="8" x2="12" y2="3"></line>
+<line x1="20" y1="21" x2="20" y2="16"></line>
+<line x1="20" y1="12" x2="20" y2="3"></line>
+<line x1="1" y1="14" x2="7" y2="14"></line>
+<line x1="9" y1="8" x2="15" y2="8"></line>
+<line x1="17" y1="16" x2="23" y2="16"></line>
+</svg>
+</div>
+<h3 class="step-title">Persönliche Prüfung</h3>
+<p class="step-description">Ich schaue mir deine Angaben an und empfehle den passenden Weg.</p>
+</div>
+
+<div class="step-card">
+<span class="step-number">03</span>
+<div class="step-icon">
+<svg viewBox="0 0 24 24">
+<path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"></path>
+</svg>
+</div>
+<h3 class="step-title">Rückmeldung von mir</h3>
+<p class="step-description">Persönliche Kontaktaufnahme und Erklärung der nächsten Schritte.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Benefits Section -->
+<section class="benefits">
+<div class="container">
+<h2 class="section-title">Warum ShazionFit?</h2>
+<div class="benefits-grid">
+<div class="benefit-card">
+<span class="benefit-icon">✨</span>
+<h3 class="benefit-title">Kein Standardplan</h3>
+<p class="benefit-text">Individuelle Konzepte, die zu dir passen</p>
+</div>
+
+<div class="benefit-card">
+<span class="benefit-icon">🤝</span>
+<h3 class="benefit-title">Persönliche Betreuung</h3>
+<p class="benefit-text">Direkter Kontakt und maßgeschneiderte Begleitung</p>
+</div>
+
+<div class="benefit-card">
+<span class="benefit-icon">📅</span>
+<h3 class="benefit-title">Alltagstauglich & realistisch</h3>
+<p class="benefit-text">Passt sich deinem Leben an, nicht umgekehrt</p>
+</div>
+
+<div class="benefit-card">
+<span class="benefit-icon">🎯</span>
+<h3 class="benefit-title">Kostenlos & unverbindlich</h3>
+<p class="benefit-text">Analyse ohne Risiko und Verpflichtung</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+<div class="container">
+<div class="cta-content">
+<h2>Starte jetzt deine kostenlose Analyse</h2>
+<p class="cta-subtitle">Erfahre, wie ich dir helfen kann, deine Ziele zu erreichen</p>
+<a href="https://forms.gle/1iD7jm55HPuY94cdA" class="cta-button-white">
+<span>Analyse starten →</span>
+</a>
+
+<div class="trust-notes">
+<div class="trust-note">
+<svg viewBox="0 0 24 24">
+<path d="M22 11.08V12a10 10 0 11-5.93-9.14"></path>
+<polyline points="22 4 12 14.01 9 11.01"></polyline>
+</svg>
+<span>Kostenlos & unverbindlich</span>
+</div>
+<div class="trust-note">
+<svg viewBox="0 0 24 24">
+<circle cx="12" cy="12" r="10"></circle>
+<polyline points="12 6 12 12 16 14"></polyline>
+</svg>
+<span>Persönliche Rückmeldung innerhalb von 24 Stunden</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+<a href="impressum.html">Impressum</a>
+</div>
+</footer>
+
+<script>
+// Scroll effect for navigation
+window.addEventListener('scroll', function() {
+const nav = document.getElementById('nav');
+if (window.scrollY > 50) {
+nav.classList.add('scrolled');
+} else {
+nav.classList.remove('scrolled');
+}
+});
+```
+<!DOCTYPE html>
+
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impressum - ShazionFit</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+```
+body {
+font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+line-height: 1.8;
+color: #1a1a1a;
+background: #ffffff;
+}
+
+.container {
+max-width: 800px;
+margin: 0 auto;
+padding: 0 24px;
+}
+
+/* Navigation */
+nav {
+padding: 24px 0;
+background: rgba(255, 255, 255, 0.95);
+backdrop-filter: blur(10px);
+border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.nav-content {
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+
+.logo {
+font-size: 1.5rem;
+font-weight: 700;
+letter-spacing: -0.5px;
+color: #1a1a1a;
+text-decoration: none;
+}
+
+.back-link {
+color: #666;
+text-decoration: none;
+font-size: 0.95rem;
+transition: color 0.3s;
+font-weight: 500;
+}
+
+.back-link:hover {
+color: #1a1a1a;
+}
+
+/* Content */
+.content {
+padding: 80px 0 120px;
+}
+
+h1 {
+font-size: 3rem;
+font-weight: 700;
+margin-bottom: 48px;
+letter-spacing: -1.5px;
+}
+
+.section {
+margin-bottom: 48px;
+}
+
+h2 {
+font-size: 1.75rem;
+font-weight: 600;
+margin-bottom: 20px;
+color: #1a1a1a;
+}
+
+p {
+margin-bottom: 16px;
+color: #333;
+font-size: 1.05rem;
+}
+
+.info-block {
+background: #fafafa;
+padding: 32px;
+border-radius: 16px;
+border: 1px solid rgba(0, 0, 0, 0.06);
+margin-bottom: 32px;
+}
+
+.info-block strong {
+display: block;
+margin-bottom: 8px;
+color: #1a1a1a;
+font-size: 1.1rem;
+}
+
+.info-block a {
+color: #1a1a1a;
+text-decoration: none;
+transition: opacity 0.3s;
+}
+
+.info-block a:hover {
+opacity: 0.7;
+}
+
+/* Footer */
+footer {
+padding: 48px 0;
+text-align: center;
+background: #fafafa;
+border-top: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+footer a {
+color: #666;
+text-decoration: none;
+font-size: 0.95rem;
+transition: color 0.3s;
+font-weight: 500;
+}
+
+footer a:hover {
+color: #1a1a1a;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+h1 {
+font-size: 2.25rem;
+}
+
+.content {
+padding: 60px 0 80px;
+}
+
+.info-block {
+padding: 24px;
+}
+}
+</style>
+```
+
+</head>
+<body>
+<!-- Navigation -->
+<nav>
+<div class="container">
+<div class="nav-content">
+<a href="index.html" class="logo">ShazionFit</a>
+<a href="index.html" class="back-link">← Zurück zur Startseite</a>
+</div>
+</div>
+</nav>
+
+```
+<!-- Content -->
+<div class="content">
+<div class="container">
+<h1>Impressum</h1>
+
+<div class="section">
+<h2>Angaben gemäss Art. 8 UWG</h2>
+<div class="info-block">
+<strong>ShazionFit</strong>
+<p>Renato Götschmann</p>
+</div>
+</div>
+
+<div class="section">
+<h2>Kontakt</h2>
+<div class="info-block">
+<strong>E-Mail:</strong>
+<p><a href="mailto:renato.goetschi@hotmail.com">renato.goetschi@hotmail.com</a></p>
+</div>
+</div>
+
+<div class="section">
+<h2>Haftungsausschluss</h2>
+
+<p><strong>Haftung für Inhalte</strong></p>
+<p>Die Inhalte unserer Seiten wurden mit grösster Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. Als Diensteanbieter sind wir gemäss Art. 55 Abs. 2 FMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p>
+
+<p><strong>Haftung für Links</strong></p>
+<p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich.</p>
+
+<p><strong>Urheberrecht</strong></p>
+<p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem schweizerischen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung ausserhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers.</p>
+</div>
+
+<div class="section">
+<h2>Datenschutz</h2>
+<p>Die Nutzung unserer Webseite ist in der Regel ohne Angabe personenbezogener Daten möglich. Soweit auf unseren Seiten personenbezogene Daten (beispielsweise Name, Anschrift oder E-Mail-Adressen) erhoben werden, erfolgt dies, soweit möglich, stets auf freiwilliger Basis. Diese Daten werden ohne Ihre ausdrückliche Zustimmung nicht an Dritte weitergegeben.</p>
+
+<p>Wir weisen darauf hin, dass die Datenübertragung im Internet (z.B. bei der Kommunikation per E-Mail) Sicherheitslücken aufweisen kann. Ein lückenloser Schutz der Daten vor dem Zugriff durch Dritte ist nicht möglich.</p>
+</div>
+
+<div class="section">
+<h2>Gesundheitshinweis</h2>
+<p>Die auf dieser Website bereitgestellten Informationen dienen ausschliesslich der allgemeinen Information und ersetzen keine professionelle medizinische Beratung, Diagnose oder Behandlung. Konsultieren Sie bei gesundheitlichen Fragen oder Beschwerden immer einen qualifizierten Arzt oder Gesundheitsdienstleister.</p>
+</div>
+</div>
+</div>
+
+<!-- Footer -->
+<footer>
+<div class="container">
+<a href="index.html">Zurück zur Startseite</a>
+</div>
+</footer>
+```
+
+</body>
+</html>
